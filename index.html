@@ -4,14 +4,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OnlyCats 🐱 – Premium Cat Content</title>
+<title>OnlyCats 🐱 – Cat Paradise</title>
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
 :root {
     --bg: #0c0b10;
-    --card: #17151e;
+    --card: #181620;
     --pink: #ff4fa0;
     --purple: #a855f7;
     --text: #fff;
@@ -22,6 +22,10 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
@@ -39,7 +43,7 @@ header {
     border-bottom: 1px solid #25222d;
     position: sticky;
     top: 0;
-    background: rgba(12,11,16,.94);
+    background: rgba(12,11,16,.95);
     backdrop-filter: blur(15px);
     z-index: 10;
 }
@@ -63,7 +67,6 @@ nav a {
     color: #aaa4b5;
     text-decoration: none;
     font-size: 14px;
-    transition: .2s;
 }
 
 nav a:hover {
@@ -81,7 +84,7 @@ nav a:hover {
 }
 
 .hero {
-    padding: 85px 20px 65px;
+    padding: 85px 20px 70px;
     text-align: center;
     background: radial-gradient(ellipse at 50% 0%, #582044 0%, transparent 65%);
 }
@@ -113,18 +116,12 @@ nav a:hover {
     border-radius: 12px;
     text-decoration: none;
     font-weight: 800;
-    transition: .2s;
-}
-
-.hero-btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 30px #ff4fa055;
 }
 
 .container {
-    max-width: 1250px;
+    max-width: 1450px;
     margin: auto;
-    padding: 20px 25px 80px;
+    padding: 25px 30px 80px;
 }
 
 .section-header {
@@ -150,18 +147,23 @@ nav a:hover {
 .search {
     background: var(--card);
     border: 1px solid #302b3b;
-    padding: 12px 16px;
+    padding: 13px 17px;
     border-radius: 10px;
     color: white;
     outline: none;
-    width: 240px;
+    width: 280px;
+    font-family: inherit;
+}
+
+.search:focus {
+    border-color: var(--pink);
 }
 
 .categories {
     display: flex;
     gap: 10px;
     overflow-x: auto;
-    padding-bottom: 20px;
+    padding-bottom: 22px;
 }
 
 .category {
@@ -169,10 +171,12 @@ nav a:hover {
     color: #aaa4b5;
     border: 1px solid #302b3b;
     border-radius: 9px;
-    padding: 10px 18px;
+    padding: 11px 19px;
     cursor: pointer;
     white-space: nowrap;
     font-weight: 600;
+    font-family: inherit;
+    transition: .2s;
 }
 
 .category.active,
@@ -182,17 +186,19 @@ nav a:hover {
     border-color: var(--pink);
 }
 
-.grid {
+.gallery {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
 }
 
 .cat-card {
+    position: relative;
     background: var(--card);
     border: 1px solid #282431;
-    border-radius: 16px;
+    border-radius: 14px;
     overflow: hidden;
+    cursor: pointer;
     transition: .25s;
 }
 
@@ -202,94 +208,51 @@ nav a:hover {
     box-shadow: 0 12px 35px #0005;
 }
 
-.cat-image {
+.cat-card img {
     width: 100%;
-    height: 250px;
+    height: 245px;
     object-fit: cover;
     display: block;
+    background: #24202c;
+    transition: .3s;
 }
 
-.card-content {
-    padding: 19px;
+.cat-card:hover img {
+    transform: scale(1.035);
 }
 
-.profile {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+.image-info {
+    padding: 13px 15px;
 }
 
-.profile h3 {
-    font-size: 18px;
+.image-info h3 {
+    font-size: 15px;
+    font-weight: 700;
 }
 
-.verified {
-    color: #ff66aa;
-    font-size: 12px;
-}
-
-.username {
+.image-info p {
     color: var(--muted);
     font-size: 12px;
     margin-top: 5px;
 }
 
-.description {
-    color: #c1bbc9;
-    font-size: 13px;
-    line-height: 1.6;
-    margin: 17px 0;
-}
-
-.stats {
-    display: flex;
-    gap: 15px;
-    color: var(--muted);
+.count {
+    color: var(--pink);
     font-size: 12px;
-    margin-bottom: 17px;
-}
-
-.actions {
-    display: flex;
-    gap: 10px;
-}
-
-.subscribe {
-    flex: 1;
-    background: linear-gradient(120deg,var(--pink),var(--purple));
-    border: none;
-    border-radius: 9px;
-    color: white;
-    padding: 12px;
-    font-weight: 800;
-    cursor: pointer;
-}
-
-.like {
-    background: #282431;
-    border: none;
-    border-radius: 9px;
-    padding: 12px 16px;
-    color: white;
-    cursor: pointer;
-    font-size: 17px;
-}
-
-.like.liked {
-    color: #ff4fa0;
+    font-weight: 700;
 }
 
 .empty {
     display: none;
     color: var(--muted);
     text-align: center;
-    padding: 40px;
+    padding: 50px;
 }
 
 footer {
     border-top: 1px solid #25222d;
     text-align: center;
-    padding: 35px 20px;
+    padding: 40px 20px;
     color: var(--muted);
     font-size: 13px;
 }
@@ -298,27 +261,84 @@ footer span {
     color: var(--pink);
 }
 
-@media(max-width:850px) {
-    .grid {
-        grid-template-columns: repeat(2,1fr);
-    }
-    nav {
-        display: none;
+#lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.92);
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+#lightbox.show {
+    display: flex;
+}
+
+#lightbox img {
+    max-width: 90%;
+    max-height: 85vh;
+    object-fit: contain;
+    border-radius: 14px;
+}
+
+.close {
+    position: absolute;
+    top: 25px;
+    right: 35px;
+    font-size: 35px;
+    color: white;
+    cursor: pointer;
+    background: none;
+    border: none;
+}
+
+@media(max-width:1100px) {
+    .gallery {
+        grid-template-columns: repeat(3,1fr);
     }
 }
 
-@media(max-width:550px) {
-    .grid {
-        grid-template-columns: 1fr;
+@media(max-width:750px) {
+    .gallery {
+        grid-template-columns: repeat(2,1fr);
+        gap: 12px;
     }
-    .cat-image {
-        height: 260px;
+
+    nav {
+        display: none;
     }
+
     header {
         padding: 0 5%;
     }
+
+    .cat-card img {
+        height: 210px;
+    }
+}
+
+@media(max-width:480px) {
+    .gallery {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 9px;
+    }
+
+    .container {
+        padding: 15px 12px 60px;
+    }
+
+    .cat-card img {
+        height: 170px;
+    }
+
     .search {
         width: 100%;
+    }
+
+    .image-info {
+        padding: 11px;
     }
 }
 </style>
@@ -335,169 +355,52 @@ footer span {
         <a href="#about">Über uns</a>
     </nav>
 
-    <a href="#cats" class="header-btn">Katzen entdecken</a>
+    <a href="#cats" class="header-btn">🐾 Entdecken</a>
 </header>
 
 <section class="hero">
     <h1>Dein täglicher <span>Cat Content.</span></h1>
-    <p>Die süßesten Katzen. Die besten Profile. Unendlich viel Flausch.</p>
-    <a href="#cats" class="hero-btn">🐾 Jetzt entdecken</a>
+    <p>Mehr Katzen. Mehr Flausch. Mehr Glück. 🐾</p>
+    <a href="#cats" class="hero-btn">🐱 Galerie entdecken</a>
 </section>
 
 <main class="container" id="cats">
 
     <div class="section-header">
         <div>
-            <h2>🔥 Beliebte Katzen</h2>
-            <p>Entdecke unsere flauschigsten Creator.</p>
+            <h2>🐾 Katzen-Galerie</h2>
+            <p>Entdecke unsere flauschigen Freunde.</p>
+            <p class="count" id="imageCount">60 Katzenbilder</p>
         </div>
 
-        <input class="search" id="search"
-        placeholder="🔎 Katze suchen...">
+        <input
+            class="search"
+            id="search"
+            placeholder="🔎 Katze suchen..."
+        >
     </div>
 
     <div class="categories">
         <button class="category active" data-category="all">Alle</button>
         <button class="category" data-category="cute">🥰 Süß</button>
-        <button class="category" data-category="lazy">😴 Faul</button>
         <button class="category" data-category="funny">😂 Lustig</button>
+        <button class="category" data-category="lazy">😴 Schlafend</button>
+        <button class="category" data-category="kitten">🐱 Kitten</button>
+        <button class="category" data-category="fluffy">☁️ Flauschig</button>
     </div>
 
-    <div class="grid" id="catGrid">
-
-        <article class="cat-card" data-name="luna" data-category="cute">
-            <img class="cat-image"
-            src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=800"
-            alt="Süße Katze Luna">
-            <div class="card-content">
-                <div class="profile">
-                    <h3>Luna <span class="verified">✓</span></h3>
-                </div>
-                <div class="username">@luna_the_cat</div>
-                <p class="description">Professionelle Süßigkeitsverteilerin. Ich liebe Kuscheln und Leckerlis! 💗</p>
-                <div class="stats">
-                    <span>❤️ 12.4k Likes</span>
-                    <span>📸 84 Posts</span>
-                </div>
-                <div class="actions">
-                    <button class="subscribe" onclick="subscribe('Luna')">Abonnieren</button>
-                    <button class="like" onclick="like(this)">♡</button>
-                </div>
-            </div>
-        </article>
-
-        <article class="cat-card" data-name="milo" data-category="funny">
-            <img class="cat-image"
-            src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?w=800"
-            alt="Katze Milo">
-            <div class="card-content">
-                <div class="profile">
-                    <h3>Milo <span class="verified">✓</span></h3>
-                </div>
-                <div class="username">@milo_official</div>
-                <p class="description">Chaos auf vier Pfoten. Schlafen? Nein. Blödsinn machen? Immer! 😹</p>
-                <div class="stats">
-                    <span>❤️ 8.7k Likes</span>
-                    <span>📸 56 Posts</span>
-                </div>
-                <div class="actions">
-                    <button class="subscribe" onclick="subscribe('Milo')">Abonnieren</button>
-                    <button class="like" onclick="like(this)">♡</button>
-                </div>
-            </div>
-        </article>
-
-        <article class="cat-card" data-name="nala" data-category="cute">
-            <img class="cat-image"
-            src="https://images.unsplash.com/photo-1533738363-b7f9aef128ce?w=800"
-            alt="Katze Nala">
-            <div class="card-content">
-                <div class="profile">
-                    <h3>Nala <span class="verified">✓</span></h3>
-                </div>
-                <div class="username">@princess_nala</div>
-                <p class="description">Kleine Prinzessin mit großen Augen. Hier gibt es ganz viel Flausch! ✨</p>
-                <div class="stats">
-                    <span>❤️ 21.2k Likes</span>
-                    <span>📸 103 Posts</span>
-                </div>
-                <div class="actions">
-                    <button class="subscribe" onclick="subscribe('Nala')">Abonnieren</button>
-                    <button class="like" onclick="like(this)">♡</button>
-                </div>
-            </div>
-        </article>
-
-        <article class="cat-card" data-name="simba" data-category="lazy">
-            <img class="cat-image"
-            src="https://images.unsplash.com/photo-1495360010541-f48722b34f7d?w=800"
-            alt="Katze Simba">
-            <div class="card-content">
-                <div class="profile">
-                    <h3>Simba <span class="verified">✓</span></h3>
-                </div>
-                <div class="username">@sleepy_simba</div>
-                <p class="description">Mein Tagesplan: Schlafen, essen, schlafen. Ein echter Profi! 💤</p>
-                <div class="stats">
-                    <span>❤️ 6.3k Likes</span>
-                    <span>📸 42 Posts</span>
-                </div>
-                <div class="actions">
-                    <button class="subscribe" onclick="subscribe('Simba')">Abonnieren</button>
-                    <button class="like" onclick="like(this)">♡</button>
-                </div>
-            </div>
-        </article>
-
-        <article class="cat-card" data-name="cookie" data-category="funny">
-            <img class="cat-image"
-            src="https://images.unsplash.com/photo-1511044568932-338cba0ad803?w=800"
-            alt="Katze Cookie">
-            <div class="card-content">
-                <div class="profile">
-                    <h3>Cookie <span class="verified">✓</span></h3>
-                </div>
-                <div class="username">@cookie_cat</div>
-                <p class="description">Ich bin nicht dick, ich bin flauschig. Und ich liebe Snacks! 🍪</p>
-                <div class="stats">
-                    <span>❤️ 15.8k Likes</span>
-                    <span>📸 91 Posts</span>
-                </div>
-                <div class="actions">
-                    <button class="subscribe" onclick="subscribe('Cookie')">Abonnieren</button>
-                    <button class="like" onclick="like(this)">♡</button>
-                </div>
-            </div>
-        </article>
-
-        <article class="cat-card" data-name="oliver" data-category="cute">
-            <img class="cat-image"
-            src="https://images.unsplash.com/photo-1592194996308-7b43878e84a6?w=800"
-            alt="Katze Oliver">
-            <div class="card-content">
-                <div class="profile">
-                    <h3>Oliver <span class="verified">✓</span></h3>
-                </div>
-                <div class="username">@little_oliver</div>
-                <p class="description">Ein kleiner Flauschball mit einem riesigen Herzen. ❤️</p>
-                <div class="stats">
-                    <span>❤️ 9.1k Likes</span>
-                    <span>📸 67 Posts</span>
-                </div>
-                <div class="actions">
-                    <button class="subscribe" onclick="subscribe('Oliver')">Abonnieren</button>
-                    <button class="like" onclick="like(this)">♡</button>
-                </div>
-            </div>
-        </article>
-
-    </div>
+    <div class="gallery" id="gallery"></div>
 
     <div class="empty" id="empty">
-        Keine Katzen gefunden. 😿
+        😿 Keine Katzen gefunden.
     </div>
 
 </main>
+
+<div id="lightbox" onclick="closeLightbox(event)">
+    <button class="close" onclick="closeLightbox(event)">×</button>
+    <img id="lightboxImage" src="" alt="Großes Katzenbild">
+</div>
 
 <footer id="about">
     <div class="logo">Only<span>Cats.</span> 🐱</div>
@@ -508,49 +411,165 @@ footer span {
 </footer>
 
 <script>
-function like(button) {
-    button.classList.toggle("liked");
-    button.textContent = button.classList.contains("liked") ? "♥" : "♡";
-}
+const cats = [
+    ["Luna","Süße kleine Prinzessin","cute"],
+    ["Milo","Der kleine Chaosmacher","funny"],
+    ["Nala","Einfach zum Verlieben","cute"],
+    ["Simba","Schlaf ist mein Hobby","lazy"],
+    ["Cookie","Immer hungrig","funny"],
+    ["Oliver","Der kleine Flauschball","fluffy"],
+    ["Leo","Ein echter Abenteurer","cute"],
+    ["Bella","Die Königin des Hauses","cute"],
+    ["Charlie","Quatschkopf auf vier Pfoten","funny"],
+    ["Mimi","Kleine Schlafmütze","lazy"],
+    ["Felix","Ein echter Kuschelfan","fluffy"],
+    ["Coco","Süß wie Schokolade","cute"],
+    ["Tiger","Der kleine Wildfang","funny"],
+    ["Lilly","Kleine Samtpfote","kitten"],
+    ["Max","Immer auf Entdeckungstour","funny"],
+    ["Mochi","Ein flauschiger Traum","fluffy"],
+    ["Snowy","Schneeweiß und wunderschön","cute"],
+    ["Pumpkin","Der gemütliche Kater","lazy"],
+    ["Peanut","Klein aber oho","kitten"],
+    ["Shadow","Der geheimnisvolle Kater","cute"],
+    ["Balu","Ein echter Kuschelbär","fluffy"],
+    ["Daisy","Sonnenanbeterin","lazy"],
+    ["Chester","Der lustige Clown","funny"],
+    ["Muffin","Süßer geht es nicht","kitten"],
+    ["Smokey","Ein entspannter Flauschball","fluffy"],
+    ["Gizmo","Immer neugierig","funny"],
+    ["Rosie","Eine kleine Schönheit","cute"],
+    ["Oreo","Schwarz-weißer Charmeur","cute"],
+    ["Peaches","Ein süßes Fellknäuel","kitten"],
+    ["Whiskers","Der Schnurrbart-Profi","funny"],
+    ["Sunny","Immer gut gelaunt","cute"],
+    ["Mango","Ein kleiner Sonnenschein","kitten"],
+    ["Cleo","Die elegante Katze","cute"],
+    ["Biscuit","Der Snack-Experte","funny"],
+    ["Fluffy","Ein wandelndes Kissen","fluffy"],
+    ["Mittens","Kleine Pfoten, großes Herz","cute"],
+    ["Pudding","Einfach zuckersüß","kitten"],
+    ["Nacho","Der kleine Frechdachs","funny"],
+    ["Cloudy","Eine flauschige Wolke","fluffy"],
+    ["Mocha","Gemütlich und süß","lazy"],
+    ["Teddy","Der Kuschelkönig","fluffy"],
+    ["Kiki","Immer neugierig","kitten"],
+    ["Mochi 2","Ein kleiner Traum","cute"],
+    ["Pumpkin 2","Ein echter Genießer","lazy"],
+    ["Ziggy","Der Spaßvogel","funny"],
+    ["Snowball","Ein weißer Flauschball","fluffy"],
+    ["Loki","Der kleine Unruhestifter","funny"],
+    ["Misty","Eine sanfte Seele","cute"],
+    ["Nugget","Winzig und niedlich","kitten"],
+    ["Bubbles","Der fröhliche Kater","funny"],
+    ["Cinnamon","Ein warmer Flauschball","fluffy"],
+    ["Poppy","Eine kleine Prinzessin","cute"],
+    ["Marble","Ein echter Hingucker","cute"],
+    ["Benny","Der gemütliche Kater","lazy"],
+    ["Tinker","Immer auf Entdeckungstour","funny"],
+    ["Ruby","Ein kleiner Schatz","kitten"],
+    ["Ash","Der entspannte Stubentiger","lazy"],
+    ["Toffee","Zuckersüß und flauschig","fluffy"],
+    ["Mochi 3","Ein kleiner Herzensbrecher","cute"],
+    ["Pumpkin 3","Der süßeste Schlafprofi","lazy"]
+];
 
-function subscribe(name) {
-    alert("🐱 Du möchtest " + name + " abonnieren!\n\nDiese Funktion ist aktuell nur eine Demo.");
-}
+const gallery = document.getElementById("gallery");
+
+cats.forEach((cat, index) => {
+    const card = document.createElement("article");
+    card.className = "cat-card";
+    card.dataset.name = cat[0].toLowerCase();
+    card.dataset.category = cat[2];
+
+    const image = document.createElement("img");
+
+    // Zufälliges Katzenbild von Cataas
+    image.src =
+        "https://cataas.com/cat?width=700&height=550&cache=" +
+        Date.now() + "-" + index;
+
+    image.alt = "Katze " + cat[0];
+    image.loading = "lazy";
+
+    image.onerror = function() {
+        this.style.display = "none";
+    };
+
+    image.onclick = function() {
+        openLightbox(this.src);
+    };
+
+    const info = document.createElement("div");
+    info.className = "image-info";
+
+    const name = document.createElement("h3");
+    name.textContent = "🐱 " + cat[0];
+
+    const description = document.createElement("p");
+    description.textContent = cat[1];
+
+    info.append(name, description);
+    card.append(image, info);
+    gallery.appendChild(card);
+});
 
 const search = document.getElementById("search");
-const cards = document.querySelectorAll(".cat-card");
-const categories = document.querySelectorAll(".category");
+const categoryButtons = document.querySelectorAll(".category");
+
 let selectedCategory = "all";
 
 function filterCats() {
-    let query = search.value.toLowerCase();
+    const query = search.value.toLowerCase();
     let visible = 0;
 
-    cards.forEach(card => {
-        let matchesName = card.dataset.name.includes(query);
-        let matchesCategory =
+    document.querySelectorAll(".cat-card").forEach(card => {
+        const matchesName = card.dataset.name.includes(query);
+        const matchesCategory =
             selectedCategory === "all" ||
             card.dataset.category === selectedCategory;
 
-        card.style.display = matchesName && matchesCategory ? "" : "none";
+        const show = matchesName && matchesCategory;
 
-        if (matchesName && matchesCategory) visible++;
+        card.style.display = show ? "" : "none";
+
+        if (show) visible++;
     });
 
     document.getElementById("empty").style.display =
         visible === 0 ? "block" : "none";
+
+    document.getElementById("imageCount").textContent =
+        visible + " Katzenbilder";
 }
 
 search.addEventListener("input", filterCats);
 
-categories.forEach(button => {
+categoryButtons.forEach(button => {
     button.addEventListener("click", () => {
-        categories.forEach(b => b.classList.remove("active"));
-        button.classList.add("active");
+        categoryButtons.forEach(b => b.classList.remove("active"));
 
+        button.classList.add("active");
         selectedCategory = button.dataset.category;
+
         filterCats();
     });
+});
+
+function openLightbox(src) {
+    document.getElementById("lightboxImage").src = src;
+    document.getElementById("lightbox").classList.add("show");
+}
+
+function closeLightbox(event) {
+    if (event.target.id === "lightboxImage") return;
+    document.getElementById("lightbox").classList.remove("show");
+}
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        document.getElementById("lightbox").classList.remove("show");
+    }
 });
 </script>
 
